@@ -1,0 +1,90 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Article - Rumor has it: RHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Add New Article</h1>
+    <nav>
+      <a href="/admin">Back to Dashboard</a>
+      <a href="/admin/rumors/<%= rumorId %>">Back to Rumor</a>
+    </nav>
+  </header>
+  <main>
+    <form action="/admin/rumors/<%= rumorId %>/articles" method="POST">
+      <label for="type">Type:</label>
+      <select name="type" required>
+        <option value="affirming">Affirming</option>
+        <option value="denying">Denying</option>
+      </select>
+      <br>
+      <label for="title">Article Title:</label>
+      <input type="text" name="title" required>
+      <br>
+      <label for="url">Article URL:</label>
+      <input type="url" name="url" required>
+      <br>
+      <button type="submit">Create Article</button>
+    </form>
+  </main>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Article - Rumor has it: RHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Add New Article</h1>
+    <nav>
+      <a href="/admin">Back to Dashboard</a>
+      <a href="/admin/rumors/<%= rumorId %>">Back to Rumor</a>
+    </nav>
+  </header>
+  <main>
+    <form action="/admin/rumors/<%= rumorId %>/articles" method="POST">
+      <label for="type">Type:</label>
+      <select name="type" required>
+        <option value="affirming">Affirming</option>
+        <option value="denying">Denying</option>
+      </select>
+      <div id="imageInputs">
+        <label for="image">Image URL:</label>
+        <input type="text" name="images[]" placeholder="Enter image URL" class="border rounded px-2 py-1 w-full">
+      </div>
+      <button type="button" id="addImage" class="bg-green-500 text-white px-2 py-1 rounded mt-2">Add Another Image</button>
+      
+      <br>
+      <label for="title">Article Title:</label>
+      <input type="text" name="title" required>
+      <br>
+      <label for="image">Article Image URL:</label>
+      <input type="text" name="image">
+      <br>
+      <label for="description">Article Description:</label>
+      <textarea name="description" rows="5" required></textarea>
+      <br>
+      <button type="submit">Create Article</button>
+    </form>
+  </main>
+<script>document.getElementById('addImage').addEventListener('click', function() {
+  const container = document.getElementById('imageInputs');
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.name = 'images[]';
+  input.placeholder = 'Enter image URL';
+  input.className = 'border rounded px-2 py-1 w-full mt-2';
+  container.appendChild(input);
+});</script>
+  
+
+</body>
+</html>

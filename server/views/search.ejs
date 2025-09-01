@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Results - thqq.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <!-- Header -->
+  <header class="bg-blue-600 text-white py-4">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+      <h1 class="text-3xl font-bold">Search Results</h1>
+      <form action="/search" method="GET" class="flex items-center mt-4 md:mt-0">
+        <input type="text" name="q" value="<%= query %>" placeholder="Search rumors and articles" required class="px-3 py-2 rounded-l text-gray-900 focus:outline-none">
+        <button type="submit" class="px-4 py-2 bg-blue-500 hover:bg-blue-700 rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <!-- Rumors Section -->
+    <section class="mb-8">
+      <h2 class="text-2xl font-semibold mb-4">Rumors</h2>
+      <% if (rumors.length) { %>
+        <ul class="space-y-2">
+          <% rumors.forEach(rumor => { %>
+            <li class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+              <a href="/rumors/<%= rumor.id %>" class="text-blue-600 hover:underline">
+                <%= rumor.title %>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="text-gray-700">No rumors found.</p>
+      <% } %>
+    </section>
+
+    <!-- Articles Section -->
+    <section>
+      <h2 class="text-2xl font-semibold mb-4">Articles</h2>
+      <% if (articles.length) { %>
+        <ul class="space-y-2">
+          <% articles.forEach(article => { %>
+            <li class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+              <a href="/articles/<%= article.id %>" class="text-blue-600 hover:underline">
+                <%= article.title %>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="text-gray-700">No articles found.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-4">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 thqq.org</p>
+    </div>
+  </footer>
+</body>
+</html>

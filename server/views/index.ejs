@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>thqq.org-تحقق</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- Tailwind CSS CDN -->
+  <link
+  href="https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/tailwind.min.css"
+  rel="stylesheet"
+/>
+
+<meta name="description" content="Follow the latest verified rumors and news on thqq.org. Stay updated with the truth behind the buzz.تحقق من الشائعات والأخبار الموثوقة الموثقة المحققة و تأكيدها و نفيها علي  thqq.org">
+<meta name="keywords" content="rumors, verified news, الأخبار, إشاعات">
+<!-- Social and Twitter meta tags can be generic too -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/tailwind.min.css" rel="stylesheet">
+
+
+</head>
+
+<body class="bg-gray-100">
+  <!-- Navigation Drawer Button -->
+<button id="openDrawer" class="fixed top-4 right-4 bg-blue-600 text-white p-2 rounded z-50">
+  ☰ Menu
+</button>
+
+<!-- Navigation Drawer (starts hidden off-screen) -->
+<div id="rightDrawer" class="fixed top-0 w-64 h-full bg-gray-800 text-white z-40 transition-all duration-300" style="right: -250px;" aria-hidden="true">
+  <button id="closeDrawer" class="absolute top-4 left-4 text-2xl" aria-label="Close Menu">&times;</button>
+  <nav class="mt-12">
+    <ul class="space-y-4">
+      <li><a href="/" class="block px-4 py-2 hover:bg-gray-700">Home</a></li>
+      <!-- <li><a href="/admin" class="block px-4 py-2 hover:bg-gray-700">Admin</a></li> -->
+      <li><a href="/search" class="block px-4 py-2 hover:bg-gray-700">Search</a></li>
+      <!-- List the categories -->
+      <% if (categories) { %>
+        <% Object.keys(categories).forEach(function(cat) { %>
+          <li>
+            <a href="/category/<%= cat %>" class="block px-4 py-2 hover:bg-gray-700">
+              <%= cat %>
+            </a>
+          </li>
+        <% }); %>
+      <% } %>
+    </ul>
+  </nav>
+</div>
+   <!-- Header with Tabs, Search Form, and Header Ad Space -->
+   <header class="bg-blue-600 text-white py-4">
+    <div class="container mx-auto px-4 space-y-4">
+      <!-- Site Title -->
+      <h1 class="text-3xl font-bold">thqq.org-تحقق</h1>
+      
+      <!-- Row: Category Tabs and Search Form -->
+      <div class="flex items-center justify-between">
+        <!-- Category Tabs -->
+        <ul class="flex space-x-4">
+          <% Object.keys(categories).forEach(function(cat) { %>
+            <li class="tab relative">
+              <a href="/category/<%= cat %>" class="hover:underline"><%= cat %></a>
+              <!-- Dropdown: list rumors in this category -->
+              <div class="dropdown absolute left-0 mt-2 hidden bg-gray-800 text-white rounded shadow-lg">
+                <ul>
+                  <% if (categories[cat].length === 0) { %>
+                    <li class="px-4 py-2">لا توجد إشاعات</li>
+                  <% } else { %>
+                    <% categories[cat].forEach(function(rumor) { %>
+                      <li class="px-4 py-2 hover:bg-gray-700">
+                        <a href="/rumors/<%= rumor.slug %>/<%= rumor.id %>"><%= rumor.title %></a>
+                      </li>
+                    <% }); %>
+                  <% } %>
+                </ul>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+        <!-- Search Form -->
+        <form action="/search" method="GET" class="flex items-center">
+          <input type="text" name="q" placeholder="Search rumors and articles..." required class="px-3 py-2 rounded-l text-gray-900 focus:outline-none">
+          <button type="submit" class="px-4 py-2 bg-blue-500 hover:bg-blue-700 rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500">Search</button>
+        </form>
+      </div>
+      
+      <!-- Header Ad Space: spans available width up to search form -->
+      <div class="w-full p-4 bg-gray-200 border border-dashed border-gray-400 text-gray-800 text-center">
+        Header Ad Space (Replace with your ad code)
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="content-wrapper container mx-auto px-4 py-8 flex flex-col lg:flex-row">
+  <main class="container mx-auto px-4 py-8">
+    <h2 class="text-2xl font-semibold mb-4">كل المواضيع</h2>
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% rumors.forEach(rumor => { %>
+        <!-- <li class="bg-white p-4 rounded shadow hover:shadow-lg transition"> -->
+          <li class="bg-white p-4 rounded shadow transition transform hover:scale-105 animate-fade-in">
+          <a href="/rumors/<%= rumor.id %>" class="block">
+            <% if (rumor.image) { %>
+              <img src="<%= rumor.image %>" alt="<%= rumor.title %>" class="w-full h-40 object-cover rounded mb-2">
+            <% } else { %>
+              <img src="/images/default-thumbnail.png" alt="Default Image" class="w-full h-40 object-cover rounded mb-2">
+            <% } %>
+            <h3 class="text-xl font-bold mb-2"><%= rumor.title %></h3>
+          </a>
+          <p class="text-gray-600"><%= rumor.description.substring(0, 100) %>...</p>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+  <aside class="w-full lg:w-1/4 mt-8 lg:mt-0 lg:ml-8 min-h-screen p-4 bg-gray-200 border border-dashed border-gray-400 text-center text-gray-800">
+    Right Sidebar Ad Space (Replace with your ad code)
+  </aside>
+</div>
+  <!-- Footer with Ad Space -->
+  <footer class="bg-gray-800 text-white py-4">
+    <div class="container mx-auto px-4">
+      <!-- AD SPACE: Footer -->
+      <div class="mb-4 p-4 bg-gray-600 border border-dashed border-gray-400 text-center">
+        Footer Ad Space (Replace with your ad code)
+      </div>
+      <p class="text-center">&copy; 2025 thqq.org-تحقق</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check if cookies have been accepted already
+      if (!localStorage.getItem('cookiesAccepted')) {
+        document.getElementById('cookieConsent').classList.remove('hidden');
+      }
+      // When the Accept button is clicked, store consent and hide the banner
+      document.getElementById('acceptCookies').addEventListener('click', () => {
+        localStorage.setItem('cookiesAccepted', 'true');
+        document.getElementById('cookieConsent').classList.add('hidden');
+      });
+    });
+  </script>
+  
+  <script src="/js/script.js"></script>
+</body>
+</html>
+<!-- Cookie Consent Banner -->
+<div id="cookieConsent" class="fixed bottom-0 left-0 w-full bg-gray-800 text-white p-4 text-center hidden">
+  We use cookies to improve your experience on our site. 
+  <button id="acceptCookies" class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded ml-4">
+    Accept
+  </button>
+</div>
+

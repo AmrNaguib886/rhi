@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Rumor - Rumor has it: RHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- <header> -->
+
+    ...
+<h2>Edit Rumor</h2>
+<form action="/admin/rumors/<%= rumor.id %>?_method=PUT" method="POST">
+  <label>Title:</label>
+  <input type="text" name="title" value="<%= rumor.title %>" required>
+
+  <label>Image URL:</label>
+  <input type="text" name="image" value="<%= rumor.image %>">
+
+  <label>Description:</label>
+  <textarea name="description"><%= rumor.description %></textarea>
+
+  <button type="submit">Update Rumor</button>
+</form>
+
+<hr>
+
+<!-- Articles List -->
+<h3>Articles</h3>
+<a href="/admin/rumors/<%= rumor.id %>/articles/new">Add New Article</a>
+<ul>
+  <% articles.forEach(article => { %>
+    <li>
+      [<%= article.type %>] <%= article.title %>
+      <a href="/admin/articles/<%= article.id %>/edit">Edit</a>
+      <form action="/admin/articles/<%= article.id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+...
+
+    <!-- <h1>Edit Rumor</h1>
+    <nav>
+      <a href="/admin">Back to Dashboard</a>
+      <a href="/admin/rumors/<%= rumor.id %>/articles/new">Add Article</a>
+    </nav>
+  </header>
+  <main>
+    <form action="/admin/rumors/<%= rumor.id %>?_method=PUT" method="POST">
+      <label for="title">Title:</label>
+      <input type="text" name="title" value="<%= rumor.title %>" required>
+      <br>
+      <label for="content">Content:</label>
+      <textarea name="content" rows="5" required><%= rumor.content %></textarea>
+      <br>
+      <button type="submit">Update Rumor</button>
+    </form>
+    <h2>Articles for this Rumor</h2>
+    <ul>
+      <% articles.forEach(article => { %>
+        <li>
+          [<%= article.type %>] <%= article.title %>
+          <a href="/admin/articles/<%= article.id %>/edit">Edit</a>
+          <form action="/admin/articles/<%= article.id %>?_method=DELETE" method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul> -->
+  </main>
+</body>
+</html>

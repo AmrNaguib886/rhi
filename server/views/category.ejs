@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= category %> - thqq.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+ <!-- Navigation Drawer Button -->
+<button id="openDrawer" class="fixed top-4 right-4 bg-blue-600 text-white p-2 rounded z-50">
+  ☰ Menu
+</button>
+
+<!-- Navigation Drawer (starts hidden off-screen) -->
+<div id="rightDrawer" class="fixed top-0 w-64 h-full bg-gray-800 text-white z-40 transition-all duration-300" style="right: -250px;" aria-hidden="true">
+  <button id="closeDrawer" class="absolute top-4 left-4 text-2xl" aria-label="Close Menu">&times;</button>
+  <nav class="mt-12">
+    <ul class="space-y-4">
+      <li><a href="/" class="block px-4 py-2 hover:bg-gray-700">Home</a></li>
+      <li><a href="/admin" class="block px-4 py-2 hover:bg-gray-700">Admin</a></li>
+      <li><a href="/search" class="block px-4 py-2 hover:bg-gray-700">Search</a></li>
+      <!-- List the categories -->
+      <% if (categories) { %>
+        <% categories.forEach(function(cat) { %>
+          <li><a href="/category/<%= cat %>" class="block px-4 py-2 hover:bg-gray-700"><%= cat %></a></li>
+        <% }); %>
+      <% } %>
+    </ul>
+  </nav>
+</div>
+
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <h1 class="text-3xl font-bold"><%= category %></h1>
+      <nav>
+        <a href="/" class="text-white hover:underline">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <% rumors.forEach(rumor => { %>
+        <!-- <li class="bg-white p-4 rounded shadow hover:shadow-lg transition"> -->
+          <li class="bg-white p-4 rounded shadow transition transform hover:scale-105 animate-fade-in"></li>
+          <% if (rumor.image) { %>
+            <img src="<%= rumor.image %>" alt="<%= rumor.title %>" class="w-full h-40 object-cover rounded mb-2">
+          <% } %>
+          <a href="/rumors/<%= rumor.id %>" class="text-blue-600 font-bold hover:underline">
+            <%= rumor.title %>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-4">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 thqq.org</p>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

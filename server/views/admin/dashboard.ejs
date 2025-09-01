@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Rumor has it: RHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/admin/rumors/new">Add New Rumor</a>
+    </nav>
+  </header>
+  <main>
+    <h2>All Rumors</h2>
+    <ul>
+      <% rumors.forEach(rumor => { %>
+        <li>
+          <a href="/admin/rumors/<%= rumor.id %>"><%= rumor.title %></a>
+          <form action="/admin/rumors/<%= rumor.id %>?_method=DELETE" method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>

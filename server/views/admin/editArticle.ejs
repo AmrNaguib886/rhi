@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Article - Rumor has it: RHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Edit Article</h1>
+    <nav>
+      <a href="/admin">Back to Dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <form action="/admin/articles/<%= article.id %>?_method=PUT" method="POST">
+      <label for="type">Type:</label>
+      <select name="type" required>
+        <option value="affirming" <%= article.type === 'affirming' ? 'selected' : '' %>>Affirming</option>
+        <option value="denying" <%= article.type === 'denying' ? 'selected' : '' %>>Denying</option>
+      </select>
+      <br>
+      <label for="title">Article Title:</label>
+      <input type="text" name="title" value="<%= article.title %>" required>
+      <br>
+      <label for="url">Article URL:</label>
+      <input type="url" name="url" value="<%= article.url %>" required>
+      <br>
+      <button type="submit">Update Article</button>
+    </form>
+  </main>
+</body>
+</html>
